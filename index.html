@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptal Mete</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Arka plan müzik -->
+    <audio id="bgMusic" loop>
+        <source src="assets/lovesong.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Canvas arka plan -->
+    <canvas id="canvas"></canvas>
+
+    <!-- Ana container -->
+    <div class="main-container">
+        <!-- Üst mesaj -->
+        <p class="top-message">Karanlıkta bile senin ışığını görüyorum.</p>
+        
+        <!-- Ana buton -->
+        <button class="main-button" id="mainButton">aptal mete</button>
+
+        <!-- Loading işareti -->
+        <div class="loading" id="loading">
+            <div class="loading-dot"></div>
+            <div class="loading-dot"></div>
+            <div class="loading-dot"></div>
+        </div>
+
+        <!-- Çiçekler container -->
+        <div class="flowers-container" id="flowersContainer"></div>
+    </div>
+
+    <!-- Mesaj kutusu -->
+    <div class="message-box" id="messageBox">
+        <p class="message-text" id="messageText"></p>
+    </div>
+
+    <!-- Müzik kontrol butonu -->
+    <button class="music-control" id="musicControl">
+        <span class="play-icon"></span>
+        <span class="pause-icon"></span>
+    </button>
+
+    <!-- Müzik listesi paneli -->
+    <div class="music-panel" id="musicPanel">
+        <div class="music-panel-header">
+            <span>Şarkı Listesi</span>
+            <button class="close-panel" id="closePanel">✕</button>
+        </div>
+        <div class="music-list">
+            <div class="music-item" data-src="assets/lovesong.mp3">
+                <span class="music-play-icon">▶</span>
+                <span class="music-name">Adele - Lovesong</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

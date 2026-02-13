@@ -1,0 +1,566 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Press Start 2P', cursive;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    background: 
+        linear-gradient(to bottom,
+            #1a0a2e 0%,
+            #2d1b4e 20%,
+            #3d1f47 40%,
+            #4a2c5e 60%,
+            #5c2a5e 80%,
+            #3a1a40 100%
+        );
+}
+
+/* Canvas */
+#canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* Tüm elementleri pixelize et */
+* {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+/* Ana container */
+.main-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    text-align: center;
+}
+
+/* Üst mesaj */
+.top-message {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 16px;
+    color: #fff;
+    text-align: center;
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.8);
+    max-width: 700px;
+    line-height: 1.6;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+    margin-bottom: 5px;
+}
+
+.top-message.hidden {
+    opacity: 0;
+}
+
+/* Ana buton */
+.main-button {
+    background: rgba(255, 107, 107, 0.3);
+    border: 4px solid #fff;
+    color: #fff;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 24px;
+    padding: 20px 45px;
+    cursor: pointer;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3),
+                0 0 0 8px rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.8);
+    image-rendering: pixelated;
+    margin: 5px 0;
+}
+
+.main-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.5),
+                0 0 0 8px rgba(255, 255, 255, 0.2);
+    background: rgba(255, 107, 107, 0.4);
+}
+
+.main-button:active {
+    transform: scale(0.98);
+}
+
+.main-button.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0);
+    transition: all 0.5s ease;
+}
+
+/* Loading işareti */
+.loading {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s ease;
+    margin-top: 5px;
+}
+
+.loading.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loading-dot {
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+    animation: loadingBounce 1.4s infinite ease-in-out both;
+    image-rendering: pixelated;
+}
+
+.loading-dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.loading-dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes loadingBounce {
+    0%, 80%, 100% {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+/* Çiçekler container - yeni buket için */
+.flowers-container {
+    position: relative;
+    width: 600px;
+    height: 600px;
+    opacity: 0;
+    transition: opacity 1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    image-rendering: pixelated;
+}
+
+.flowers-container.visible {
+    opacity: 1;
+}
+
+.flowers-container canvas {
+    max-width: 100%;
+    max-height: 100%;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+/* Mesaj kutusu - pixel-art stilinde */
+.message-box {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, 180px);
+    z-index: 20;
+    background: linear-gradient(to bottom, #3d2942 0%, #2d1f32 50%, #1d0f22 100%);
+    border: 6px solid #d4a574;
+    padding: 25px 35px;
+    width: 650px;
+    max-width: 90%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    box-shadow: 
+        inset 0 2px 0 rgba(255, 255, 255, 0.1),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.5),
+        0 8px 16px rgba(0, 0, 0, 0.6);
+    image-rendering: pixelated;
+    border-radius: 4px;
+}
+
+.message-box::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    right: 3px;
+    bottom: 3px;
+    border: 2px solid #8b6f47;
+    pointer-events: none;
+    border-radius: 2px;
+}
+
+.message-box.visible {
+    opacity: 1;
+}
+
+.message-text {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 13px;
+    color: #f5e6d3;
+    line-height: 2;
+    text-align: center;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.8);
+    word-wrap: break-word;
+    image-rendering: pixelated;
+}
+
+/* Responsive - Tablet */
+@media (max-width: 1024px) {
+    .top-message {
+        font-size: 14px;
+        max-width: 600px;
+    }
+    
+    .main-button {
+        font-size: 20px;
+        padding: 22px 45px;
+    }
+    
+    .loading-dot {
+        width: 10px;
+        height: 10px;
+    }
+    
+    .flowers-container {
+        width: 450px;
+        height: 500px;
+    }
+    
+    .message-box {
+        width: 500px;
+    }
+    
+    .message-text {
+        font-size: 11px;
+    }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 768px) {
+    .top-message {
+        font-size: 12px;
+        max-width: 450px;
+    }
+    
+    .main-button {
+        font-size: 18px;
+        padding: 20px 40px;
+    }
+    
+    .loading-dot {
+        width: 9px;
+        height: 9px;
+    }
+    
+    .flowers-container {
+        width: 380px;
+        height: 420px;
+    }
+    
+    .message-box {
+        width: 450px;
+        padding: 18px 25px;
+    }
+    
+    .message-text {
+        font-size: 10px;
+        line-height: 1.8;
+    }
+}
+
+/* Responsive - Small Mobile */
+@media (max-width: 480px) {
+    .top-message {
+        font-size: 10px;
+        max-width: 320px;
+    }
+    
+    .main-button {
+        font-size: 16px;
+        padding: 18px 35px;
+    }
+    
+    .loading-dot {
+        width: 8px;
+        height: 8px;
+        gap: 6px;
+    }
+    
+    .flowers-container {
+        width: 320px;
+        height: 360px;
+    }
+    
+    .message-box {
+        width: 350px;
+        padding: 15px 20px;
+    }
+    
+    .message-text {
+        font-size: 8px;
+        line-height: 1.6;
+    }
+}
+
+/* Müzik kontrol butonu - pixel art */
+.music-control {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 100;
+    transition: all 0.3s ease;
+    image-rendering: pixelated;
+    padding: 0;
+}
+
+.music-control:hover {
+    transform: scale(1.15);
+    filter: brightness(1.2);
+}
+
+.music-control:active {
+    transform: scale(0.95);
+}
+
+.music-control .play-icon,
+.music-control .pause-icon {
+    display: block;
+    width: 50px;
+    height: 50px;
+    position: relative;
+}
+
+.music-control .pause-icon {
+    display: none;
+}
+
+.music-control.playing .play-icon {
+    display: none;
+}
+
+.music-control.playing .pause-icon {
+    display: block;
+}
+
+/* Pixel art play butonu - üçgen */
+.music-control .play-icon::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: 
+        /* Üçgen - pixel art */
+        linear-gradient(to right, #e91e63 0%, #e91e63 100%) 15px 10px / 5px 5px,
+        linear-gradient(to right, #e91e63 0%, #e91e63 100%) 15px 15px / 5px 5px,
+        linear-gradient(to right, #e91e63 0%, #e91e63 100%) 15px 20px / 5px 5px,
+        linear-gradient(to right, #e91e63 0%, #e91e63 100%) 15px 25px / 5px 5px,
+        linear-gradient(to right, #e91e63 0%, #e91e63 100%) 15px 30px / 5px 5px,
+        linear-gradient(to right, #e91e63 0%, #e91e63 100%) 15px 35px / 5px 5px,
+        
+        linear-gradient(to right, #f06292 0%, #f06292 100%) 20px 15px / 5px 5px,
+        linear-gradient(to right, #f06292 0%, #f06292 100%) 20px 20px / 5px 5px,
+        linear-gradient(to right, #f06292 0%, #f06292 100%) 20px 25px / 5px 5px,
+        linear-gradient(to right, #f06292 0%, #f06292 100%) 20px 30px / 5px 5px,
+        
+        linear-gradient(to right, #ff6f00 0%, #ff6f00 100%) 25px 20px / 5px 5px,
+        linear-gradient(to right, #ff6f00 0%, #ff6f00 100%) 25px 25px / 5px 5px,
+        
+        linear-gradient(to right, #ffb74d 0%, #ffb74d 100%) 30px 22.5px / 5px 5px;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+}
+
+/* Pixel art pause butonu - iki çubuk */
+.music-control .pause-icon::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: 
+        /* Sol çubuk */
+        linear-gradient(to right, #e91e63 0%, #e91e63 100%) 15px 12px / 5px 26px,
+        linear-gradient(to right, #f06292 0%, #f06292 100%) 20px 12px / 5px 26px,
+        
+        /* Sağ çubuk */
+        linear-gradient(to right, #e91e63 0%, #e91e63 100%) 28px 12px / 5px 26px,
+        linear-gradient(to right, #f06292 0%, #f06292 100%) 33px 12px / 5px 26px;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+}
+
+/* Müzik paneli */
+.music-panel {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    width: 350px;
+    background: rgba(29, 15, 34, 0.95);
+    border: 4px solid #d4a574;
+    border-radius: 8px;
+    z-index: 99;
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    image-rendering: pixelated;
+}
+
+.music-panel.open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+.music-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 3px solid #8b6f47;
+    background: rgba(61, 41, 66, 0.8);
+}
+
+.music-panel-header span {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 11px;
+    color: #f5e6d3;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.8);
+}
+
+.close-panel {
+    background: transparent;
+    border: none;
+    color: #f5e6d3;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.close-panel:hover {
+    color: #ff6b6b;
+    transform: scale(1.2);
+}
+
+.music-list {
+    padding: 10px;
+}
+
+.music-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: rgba(61, 41, 66, 0.5);
+    border: 3px solid #8b6f47;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 8px;
+}
+
+.music-item:hover {
+    background: rgba(61, 41, 66, 0.8);
+    border-color: #d4a574;
+    transform: translateX(-5px);
+}
+
+.music-item.active {
+    background: rgba(212, 165, 116, 0.3);
+    border-color: #d4a574;
+}
+
+.music-play-icon {
+    font-size: 16px;
+    color: #d4a574;
+    min-width: 20px;
+}
+
+.music-name {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    color: #f5e6d3;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.8);
+    line-height: 1.6;
+    word-break: break-word;
+}
+
+/* 4K */
+@media (min-width: 2560px) {
+    .top-message {
+        font-size: 32px;
+        max-width: 1200px;
+    }
+    
+    .main-button {
+        font-size: 42px;
+        padding: 45px 90px;
+    }
+    
+    .loading-dot {
+        width: 20px;
+        height: 20px;
+        gap: 14px;
+    }
+    
+    .flowers-container {
+        width: 800px;
+        height: 900px;
+    }
+    
+    .message-box {
+        width: 1000px;
+        padding: 35px 50px;
+    }
+    
+    .message-text {
+        font-size: 20px;
+    }
+    
+    .music-control {
+        width: 80px;
+        height: 80px;
+        bottom: 50px;
+        right: 50px;
+    }
+    
+    .music-control .play-icon,
+    .music-control .pause-icon {
+        font-size: 32px;
+    }
+}
